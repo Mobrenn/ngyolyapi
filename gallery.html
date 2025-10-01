@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NG Yol Yapı İnşaat’ın altyapı, üstyapı, köprü, tünel ve çevre düzenleme projelerinin görsellerini keşfedin.">
+    <meta name="keywords" content="NG Yol Yapı, galeri, inşaat projeleri, altyapı, üstyapı, Diyarbakır">
+    <meta http-equiv="Cache-Control" content="public, max-age=31536000">
+    <title>NG Yol Yapı İnşaat - Galeri</title>
+    <link rel="icon" type="image/png" href="https://ngyolyapi.com.tr/wp-content/uploads/2025/02/Adsiz-tasarim-2025-02-26T231103.607.png#103">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: #1A1A1A;
+            background: #F8F9FA;
+            overflow-x: hidden;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        ul {
+            list-style: none;
+        }
+
+        /* Color Scheme */
+        :root {
+            --color-primary: #FF6200;
+            --color-secondary: #2D2D2D;
+            --color-accent: #FFC107;
+            --color-light-bg: #FFFFFF;
+            --color-dark-bg: #E8ECEF;
+            --color-text-light: #ffffff;
+            --color-text-dark: #1A1A1A;
+            --color-shadow: rgba(0, 0, 0, 0.15);
+            --color-shadow-hover: rgba(0, 0, 0, 0.25);
+        }
+
+        /* Loader */
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: var(--color-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            flex-direction: column;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+        #loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .loader-logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 3.5rem);
+            font-weight: 800;
+            color: var(--color-text-light);
+            text-shadow: 0 2px 6px var(--color-shadow);
+        }
+        .loader-bar {
+            width: clamp(200px, 50vw, 300px);
+            height: 6px;
+            background: var(--color-text-light);
+            margin-top: 20px;
+            border-radius: 3px;
+            overflow: hidden;
+            position: relative;
+        }
+        .loader-bar::after {
+            content: '';
+            position: absolute;
+            width: 40%;
+            height: 100%;
+            background: var(--color-accent);
+            animation: load 1.2s ease-in-out infinite;
+        }
+        @keyframes load {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(250%); }
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(45, 45, 45, 0.95);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: background 0.3s ease, padding 0.3s ease;
+            box-shadow: 0 2px 8px var(--color-shadow);
+        }
+        header.scrolled {
+            background: rgba(45, 45, 45, 1);
+            padding: 0.5rem 0;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(1.8rem, 6vw, 2.2rem);
+            font-weight: 800;
+            color: var(--color-primary);
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+        .logo:hover {
+            color: var(--color-accent);
+        }
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        .nav-menu.active {
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 70px;
+            left: 0;
+            width: 100%;
+            height: calc(100vh - 70px);
+            background: rgba(45, 45, 45, 0.98);
+            padding: 2rem;
+            z-index: 999;
+            justify-content: flex-start;
+            align-items: center;
+        }
+        .nav-item {
+            margin: 1rem 0;
+        }
+        .nav-link {
+            font-family: 'Poppins', sans-serif;
+            color: var(--color-text-light);
+            font-weight: 600;
+            font-size: clamp(1rem, 4vw, 1.2rem);
+            transition: color 0.3s ease, transform 0.3s ease;
+            padding: 0.5rem 1rem;
+            display: block;
+        }
+        .nav-link:hover, .nav-link:focus {
+            color: var(--color-accent);
+            transform: translateX(5px);
+        }
+        .nav-link:focus {
+            outline: 2px solid var(--color-accent);
+            outline-offset: 4px;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-accent);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after, .nav-link:focus::after {
+            width: 100%;
+        }
+        .dropdown {
+            display: none;
+            padding: 1rem;
+            background: rgba(45, 45, 45, 0.98);
+            border-radius: 8px;
+            box-shadow: 0 4px 12px var(--color-shadow-hover);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            min-width: 180px;
+        }
+        .nav-item:hover .dropdown, .nav-item:focus-within .dropdown {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .dropdown li {
+            margin: 0.8rem 0;
+        }
+        .dropdown a {
+            color: var(--color-text-light);
+            font-size: clamp(0.9rem, 3.5vw, 1rem);
+            transition: color 0.3s ease, padding-left 0.3s ease;
+        }
+        .dropdown a:hover, .dropdown a:focus {
+            color: var(--color-accent);
+            padding-left: 8px;
+        }
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            width: 30px;
+            height: 24px;
+            position: relative;
+            z-index: 1001;
+        }
+        .hamburger span {
+            display: block;
+            position: absolute;
+            height: 3px;
+            width: 100%;
+            background: var(--color-text-light);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+        .hamburger span:nth-child(1) {
+            top: 0;
+        }
+        .hamburger span:nth-child(2) {
+            top: 10px;
+        }
+        .hamburger span:nth-child(3) {
+            top: 20px;
+        }
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg);
+            top: 10px;
+            background: var(--color-accent);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg);
+            top: 10px;
+            background: var(--color-accent);
+        }
+
+        /* Hero Section */
+        #hero {
+            height: 80vh;
+            background: linear-gradient(rgba(255, 98, 0, 0.7), rgba(0, 0, 0, 0.6)), url('https://images.pexels.com/photos/1632790/pexels-photo-1632790.jpeg?auto=compress&cs=tinysrgb&w=1920&q=80') no-repeat center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--color-text-light);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+        .hero-content {
+            z-index: 2;
+            max-width: 1000px;
+            padding: 0 1.5rem;
+        }
+        .hero-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+            text-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
+            font-weight: 400;
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        .hero-cta {
+            background: var(--color-accent);
+            color: var(--color-secondary);
+            padding: clamp(0.8rem, 3vw, 1.2rem) clamp(2rem, 5vw, 3rem);
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(1rem, 3.5vw, 1.2rem);
+            font-weight: 700;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px var(--color-shadow-hover);
+            opacity: 0;
+            transform: scale(0.95);
+        }
+        .hero-cta:hover, .hero-cta:focus {
+            background: var(--color-primary);
+            color: var(--color-text-light);
+            transform: scale(1.05);
+        }
+
+        /* Section Styles */
+        section {
+            padding: clamp(4rem, 10vw, 8rem) 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+        h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(2rem, 6vw, 3rem);
+            font-weight: 800;
+            text-align: center;
+            color: var(--color-secondary);
+            margin-bottom: 2rem;
+            letter-spacing: -1px;
+        }
+        h2::after {
+            content: '';
+            display: block;
+            width: 120px;
+            height: 4px;
+            background: var(--color-primary);
+            margin: 1rem auto 0;
+            border-radius: 4px;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            background: var(--color-light-bg);
+            text-align: center;
+        }
+        .gallery-filters {
+            display: flex;
+            justify-content: center;
+            gap: clamp(0.8rem, 3vw, 1.2rem);
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            background: var(--color-dark-bg);
+            color: var(--color-secondary);
+            padding: clamp(0.6rem, 2vw, 0.8rem) clamp(1.5rem, 4vw, 2rem);
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(0.9rem, 3.5vw, 1rem);
+            font-weight: 600;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        .filter-btn.active, .filter-btn:hover, .filter-btn:focus {
+            background: var(--color-primary);
+            color: var(--color-text-light);
+            transform: translateY(0);
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px var(--color-shadow);
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .gallery-item:hover, .gallery-item:focus {
+            transform: scale(1.05) rotate(1deg);
+            box-shadow: 0 8px 16px var(--color-shadow-hover);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .gallery-item:hover .gallery-overlay, .gallery-item:focus .gallery-overlay {
+            opacity: 1;
+        }
+        .gallery-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(1rem, 3.5vw, 1.2rem);
+            font-weight: 600;
+            color: var(--color-text-light);
+            text-align: center;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .lightbox.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .lightbox-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90vh;
+            overflow: hidden;
+            border-radius: 12px;
+            transform: scale(0.8);
+        }
+        .lightbox-img {
+            width: 100%;
+            height: auto;
+            max-height: 80vh;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+        .lightbox-caption {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(1rem, 3.5vw, 1.2rem);
+            color: var(--color-text-light);
+            text-align: center;
+            margin-top: 1rem;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        .lightbox-close, .lightbox-prev, .lightbox-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--color-primary);
+            color: var(--color-text-light);
+            padding: clamp(0.5rem, 2vw, 0.8rem);
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: clamp(1.2rem, 4vw, 1.5rem);
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+        .lightbox-close {
+            top: 20px;
+            right: 20px;
+            transform: none;
+        }
+        .lightbox-prev {
+            left: 20px;
+        }
+        .lightbox-next {
+            right: 20px;
+        }
+        .lightbox-close:hover, .lightbox-prev:hover, .lightbox-next:hover,
+        .lightbox-close:focus, .lightbox-prev:focus, .lightbox-next:focus {
+            background: var(--color-accent);
+            transform: scale(1.1);
+        }
+
+        /* CTA */
+        #cta {
+            background: linear-gradient(rgba(255, 98, 0, 0.8), rgba(0, 0, 0, 0.6)), url('https://images.pexels.com/photos/5697707/pexels-photo-5697707.jpeg?auto=compress&cs=tinysrgb&w=1920&q=80') center/cover;
+            color: var(--color-text-light);
+            text-align: center;
+            padding: clamp(4rem, 10vw, 8rem) 1.5rem;
+            position: relative;
+        }
+        .cta-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(2rem, 6vw, 3rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        .cta-subtitle {
+            font-size: clamp(1.2rem, 4vw, 1.6rem);
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        .cta-button {
+            background: var(--color-accent);
+            color: var(--color-secondary);
+            padding: clamp(0.8rem, 3vw, 1.2rem) clamp(2rem, 5vw, 3rem);
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(1rem, 3.5vw, 1.2rem);
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: scale(0.95);
+        }
+        .cta-button:hover, .cta-button:focus {
+            background: var(--color-light-bg);
+            color: var(--color-primary);
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--color-secondary);
+            color: var(--color-text-light);
+            padding: clamp(3rem, 8vw, 4rem) 1.5rem;
+            text-align: center;
+        }
+        .footer-logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(1.8rem, 5vw, 2.2rem);
+            font-weight: 800;
+            color: var(--color-accent);
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: clamp(1rem, 3vw, 1.5rem);
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .footer-link {
+            font-family: 'Poppins', sans-serif;
+            color: var(--color-text-light);
+            font-size: clamp(0.9rem, 3.5vw, 1rem);
+            transition: color 0.3s ease, transform 0.3s ease;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        .footer-link:hover, .footer-link:focus {
+            color: var(--color-accent);
+            transform: translateY(-3px);
+        }
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: clamp(1rem, 3vw, 1.5rem);
+            margin-bottom: 1.5rem;
+        }
+        .social-icon {
+            font-size: clamp(1.2rem, 4vw, 1.5rem);
+            color: var(--color-text-light);
+            transition: transform 0.3s ease, color 0.3s ease;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        .social-icon:hover, .social-icon:focus {
+            transform: scale(1.1);
+            color: var(--color-accent);
+        }
+        .footer-copyright {
+            font-size: clamp(0.8rem, 3vw, 0.9rem);
+            color: #bbb;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        /* Custom Cursor */
+        #custom-cursor {
+            position: fixed;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--color-accent);
+            pointer-events: none;
+            z-index: 9998;
+            opacity: 0.6;
+            transform: translate(-50%, -50%);
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+        #custom-cursor.active {
+            transform: translate(-50%, -50%) scale(1.5);
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            nav { padding: 0 1.5rem; }
+            .hero-content { max-width: 800px; }
+            .gallery-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+        }
+        @media (max-width: 768px) {
+            header { padding: 0.5rem 0; }
+            nav { flex-direction: row; padding: 1rem; align-items: center; }
+            .nav-menu { display: none; }
+            .nav-menu.active { display: flex; }
+            .hamburger { display: block; }
+            .dropdown { position: static; transform: none; background: transparent; box-shadow: none; }
+            .dropdown a { font-size: 1rem; }
+            section { padding: 4rem 1rem; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .lightbox-img { max-height: 70vh; }
+        }
+        @media (max-width: 480px) {
+            .logo { font-size: 1.6rem; }
+            .hero-title { font-size: 2rem; }
+            .hero-subtitle { font-size: 1rem; }
+            .hero-cta { padding: 0.8rem 2rem; font-size: 0.9rem; }
+            .filter-btn { padding: 0.6rem 1.2rem; font-size: 0.9rem; }
+            .gallery-item img { height: 200px; }
+        }
+
+        /* Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            * { animation: none !important; transition: none !important; }
+            .hero-title, .hero-subtitle, .hero-cta, .filter-btn, .gallery-item, .cta-title, .cta-subtitle, .cta-button, .footer-logo, .footer-link, .social-icon, .footer-copyright, .nav-link, .hamburger span, .lightbox, .lightbox-content, .lightbox-caption {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loader -->
+    <div id="loader">
+        <div class="loader-logo">
+            <img src="https://ngyolyapi.com.tr/wp-content/uploads/2025/02/Adsiz-tasarim-2025-02-26T224628.825.png#99" alt="NG Yol Yapı Loader Logo" class="loader-logo-img">
+        </div>
+        <div class="loader-bar"></div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="https://ngyolyapi.com.tr/wp-content/uploads/2025/02/Adsiz-tasarim-2025-02-26T224628.825.png#99" alt="NG Yol Yapı Logo" class="logo-img">
+            </div>
+            <div class="hamburger" aria-label="Menü aç/kapat" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html#hero" class="nav-link">Anasayfa</a></li>
+                <li class="nav-item"><a href="hakkimizda.html#hero" class="nav-link">Hakkımızda</a></li>
+                <li class="nav-item">
+                    <a href="index.html#services" class="nav-link">Hizmetler</a>
+                    <ul class="dropdown">
+                        <li><a href="index.html#altyapi">Altyapı</a></li>
+                        <li><a href="index.html#ustyapi">Üstyapı</a></li>
+                        <li><a href="index.html#kopru">Köprü & Tünel</a></li>
+                        <li><a href="index.html#cevre">Çevre Düzenleme</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a href="#hero" class="nav-link">Galeri</a></li>
+                <li class="nav-item"><a href="index.html#projects" class="nav-link">Projeler</a></li>
+                <li class="nav-item"><a href="contact.html#hero" class="nav-link">İletişim</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Galeri</h1>
+            <p class="hero-subtitle">NG Yol Yapı İnşaat’ın altyapı, üstyapı, köprü ve çevre düzenleme projelerini keşfedin.</p>
+            <a href="#gallery" class="hero-cta">Galeriyi İncele</a>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery-section">
+        <h2>Projelerimizden Kareler</h2>
+        <div class="gallery-filters">
+            <button class="filter-btn active" data-filter="all">Tümü</button>
+            <button class="filter-btn" data-filter="altyapi">Altyapı</button>
+            <button class="filter-btn" data-filter="ustyapi">Üstyapı</button>
+            <button class="filter-btn" data-filter="kopru">Köprü & Tünel</button>
+            <button class="filter-btn" data-filter="cevre">Çevre Düzenleme</button>
+        </div>
+        <div class="gallery-grid">
+            <!-- Placeholder images with categories -->
+            <div class="gallery-item" data-category="altyapi">
+                <img src="images/photo1.jpeg" alt="Altyapı Projesi">
+                <div class="gallery-overlay">
+                    <span class="gallery-title">Altyapı Projesi</span>
+                </div>
+            </div>
+            <div class="gallery-item" data-category="ustyapi">
+                <img src="images/photo2.jpeg" alt="Üstyapı Projesi">
+                <div class="gallery-overlay">
+                    <span class="gallery-title">Üstyapı Projesi</span>
+                </div>
+            </div>
+            <div class="gallery-item" data-category="kopru">
+                <img src="images/photo12.jpeg" alt="Köprü Projesi">
+                <div class="gallery-overlay">
+                    <span class="gallery-title">Köprü Projesi</span>
+                </div>
+            </div>
+            <div class="gallery-item" data-category="cevre">
+                <img src="images/photo18.jpeg" alt="Çevre Düzenleme">
+                <div class="gallery-overlay">
+                    <span class="gallery-title">Çevre Düzenleme</span>
+                </div>
+            </div>
+            <div class="gallery-item" data-category="altyapi">
+                <img src="images/photo10.jpeg" alt="Altyapı Çalışması">
+                <div class="gallery-overlay">
+                    <span class="gallery-title">Altyapı Çalışması</span>
+                </div>
+            </div>
+            <div class="gallery-item" data-category="ustyapi">
+                <img src="images/photo5.jpeg" alt="Üstyapı Çalışması">
+                <div class="gallery-overlay">
+                    <span class="gallery-title">Üstyapı Çalışması</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <img src="" alt="Galeri Görseli" class="lightbox-img">
+            <span class="lightbox-caption"></span>
+            <button class="lightbox-close" aria-label="Lightbox'ı kapat">✕</button>
+            <button class="lightbox-prev" aria-label="Önceki görsel">◄</button>
+            <button class="lightbox-next" aria-label="Sonraki görsel">►</button>
+        </div>
+    </div>
+
+    <!-- CTA -->
+    <section id="cta">
+        <h2 class="cta-title">Birlikte Geleceği İnşa Edelim</h2>
+        <p class="cta-subtitle">Projeleriniz için profesyonel bir ortak mı arıyorsunuz? Bize ulaşın ve farkı yaşayın.</p>
+        <a href="contact.html#contact" class="cta-button">İletişime Geçin</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">
+            <img src="https://ngyolyapi.com.tr/wp-content/uploads/2025/02/Adsiz-tasarim-2025-02-26T224628.825.png#99" alt="NG Yol Yapı Footer Logo" class="footer-logo-img">
+        </div>
+        <ul class="footer-links">
+            <li><a href="index.html#hero" class="footer-link">Anasayfa</a></li>
+            <li><a href="hakkimizda.html#hero" class="footer-link">Hakkımızda</a></li>
+            <li><a href="index.html#services" class="footer-link">Hizmetler</a></li>
+            <li><a href="#hero" class="footer-link">Galeri</a></li>
+            <li><a href="index.html#projects" class="footer-link">Projeler</a></li>
+            <li><a href="contact.html#hero" class="footer-link">İletişim</a></li>
+        </ul>
+        <div class="social-icons">
+            <a href="https://instagram.com/ng_yol_21" class="social-icon" aria-label="Instagram bağlantısı">Instagram</a>
+            <a href="https://linkedin.com/company/ngyolyapi" class="social-icon" aria-label="LinkedIn bağlantısı">LinkedIn</a>
+            <a href="https://x.com" class="social-icon" aria-label="X bağlantısı">X</a>
+        </div>
+        <p class="footer-copyright">&copy; 2025 NG Yol Yapı İnşaat. Tüm hakları saklıdır.</p>
+    </footer>
+
+    <!-- Custom Cursor -->
+    <div id="custom-cursor"></div>
+
+    <!-- GSAP Scripts -->
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+    <script>
+        // Ensure loader is visible initially
+        document.getElementById('loader').style.display = 'flex';
+
+        window.addEventListener('load', () => {
+            if (!window.gsap) {
+                console.warn('GSAP not loaded. Falling back to static styles.');
+                document.getElementById('loader').classList.add('hidden');
+                setTimeout(() => {
+                    document.getElementById('loader').style.display = 'none';
+                    document.querySelectorAll('.hero-title, .hero-subtitle, .hero-cta, .filter-btn, .gallery-item, .cta-title, .cta-subtitle, .cta-button, .footer-logo, .footer-link, .social-icon, .footer-copyright, .nav-link').forEach(el => {
+                        el.style.opacity = '1';
+                        el.style.transform = 'none';
+                    });
+                }, 1000);
+                return;
+            }
+
+            gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+
+            // Loader Animation
+            gsap.to('.loader-logo', { opacity: 1, duration: 0.5, ease: 'power2.out' });
+            gsap.to('.loader-bar', { opacity: 1, duration: 0.5, delay: 0.2 });
+            gsap.to('#loader', {
+                opacity: 0,
+                duration: 0.5,
+                delay: 1.5,
+                onComplete: () => {
+                    document.getElementById('loader').style.display = 'none';
+                }
+            });
+
+            // Header Animation
+            gsap.from('.logo', { opacity: 0, y: -20, duration: 0.8, ease: 'power2.out' });
+            gsap.from('.nav-item', { opacity: 0, y: -15, duration: 0.6, stagger: 0.1, ease: 'power2.out', delay: 0.2 });
+
+            // Hamburger Menu
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu = document.querySelector('.nav-menu');
+            hamburger.addEventListener('click', () => {
+                const isActive = navMenu.classList.toggle('active');
+                hamburger.classList.toggle('active');
+                hamburger.setAttribute('aria-expanded', isActive);
+                gsap.to(navMenu, {
+                    opacity: isActive ? 1 : 0,
+                    duration: 0.3,
+                    ease: 'power2.inOut'
+                });
+                gsap.to('.nav-item', {
+                    opacity: isActive ? 1 : 0,
+                    y: isActive ? 0 : -20,
+                    duration: 0.4,
+                    stagger: 0.1,
+                    ease: 'power2.out'
+                });
+            });
+
+            // Close menu on link click (mobile)
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (navMenu.classList.contains('active')) {
+                        navMenu.classList.remove('active');
+                        hamburger.classList.remove('active');
+                        hamburger.setAttribute('aria-expanded', 'false');
+                        gsap.to(navMenu, { opacity: 0, duration: 0.3, ease: 'power2.inOut' });
+                        gsap.to('.nav-item', { opacity: 0, y: -20, duration: 0.3, stagger: 0.05, ease: 'power2.in' });
+                    }
+                });
+            });
+
+            // Hero Animation
+            gsap.to('.hero-title', { opacity: 1, y: 0, duration: 0.8, ease: 'expo.out', delay: 0.5 });
+            gsap.to('.hero-subtitle', { opacity: 1, y: 0, duration: 0.8, ease: 'expo.out', delay: 0.7 });
+            gsap.to('.hero-cta', { opacity: 1, scale: 1, duration: 0.8, ease: 'expo.out', delay: 0.9 });
+
+            // Gallery Section Animation
+            ScrollTrigger.create({
+                trigger: '#gallery',
+                start: 'top 80%',
+                onEnter: () => {
+                    gsap.to('.filter-btn', { opacity: 1, y: 0, duration: 0.6, stagger: 0.1, ease: 'power2.out' });
+                    gsap.to('.gallery-item', { opacity: 1, y: 0, duration: 0.8, stagger: 0.1, ease: 'power2.out', delay: 0.2 });
+                },
+                once: true
+            });
+
+            // CTA Animation
+            ScrollTrigger.create({
+                trigger: '#cta',
+                start: 'top 80%',
+                onEnter: () => {
+                    gsap.to('.cta-title', { opacity: 1, y: 0, duration: 0.8, ease: 'expo.out' });
+                    gsap.to('.cta-subtitle', { opacity: 1, y: 0, duration: 0.8, ease: 'expo.out', delay: 0.2 });
+                    gsap.to('.cta-button', { opacity: 1, scale: 1, duration: 0.8, ease: 'expo.out', delay: 0.4 });
+                },
+                once: true
+            });
+
+            // Footer Animation
+            ScrollTrigger.create({
+                trigger: 'footer',
+                start: 'top 90%',
+                onEnter: () => {
+                    gsap.to('.footer-logo', { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' });
+                    gsap.to('.footer-link', { opacity: 1, y: 0, duration: 0.6, stagger: 0.1, ease: 'power2.out', delay: 0.2 });
+                    gsap.to('.social-icon', { opacity: 1, y: 0, duration: 0.6, stagger: 0.1, ease: 'power2.out', delay: 0.4 });
+                    gsap.to('.footer-copyright', { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out', delay: 0.6 });
+                },
+                once: true
+            });
+
+            // Smooth Scroll
+            document.querySelectorAll('.nav-link[href^="#"], .hero-cta').forEach(anchor => {
+                anchor.addEventListener('click', e => {
+                    e.preventDefault();
+                    const targetId = anchor.getAttribute('href');
+                    const target = document.querySelector(targetId);
+                    if (target) {
+                        gsap.to(window, { duration: 1, scrollTo: target.offsetTop - 70, ease: 'power2.inOut' });
+                    }
+                });
+            });
+
+            // Custom Cursor
+            const cursor = document.getElementById('custom-cursor');
+            if (cursor && window.innerWidth > 768) {
+                document.addEventListener('mousemove', e => {
+                    gsap.to(cursor, { duration: 0.2, left: e.clientX, top: e.clientY });
+                });
+                document.querySelectorAll('.hero-cta, .filter-btn, .gallery-item, .cta-button, .nav-link, .footer-link, .social-icon, .lightbox-close, .lightbox-prev, .lightbox-next').forEach(el => {
+                    el.addEventListener('mouseenter', () => {
+                        cursor.classList.add('active');
+                        gsap.to(cursor, { duration: 0.3, scale: 1.5, opacity: 0.8 });
+                    });
+                    el.addEventListener('mouseleave', () => {
+                        cursor.classList.remove('active');
+                        gsap.to(cursor, { duration: 0.3, scale: 1, opacity: 0.6 });
+                    });
+                });
+            } else if (cursor) {
+                cursor.style.display = 'none';
+            }
+
+            // Gallery Filter
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    const filter = button.dataset.filter;
+                    gsap.to(galleryItems, {
+                        opacity: 0,
+                        scale: 0.8,
+                        duration: 0.3,
+                        ease: 'power2.in',
+                        onComplete: () => {
+                            galleryItems.forEach(item => {
+                                const category = item.dataset.category;
+                                if (filter === 'all' || filter === category) {
+                                    item.style.display = 'block';
+                                    gsap.to(item, { opacity: 1, scale: 1, duration: 0.5, ease: 'power2.out' });
+                                } else {
+                                    item.style.display = 'none';
+                                }
+                            });
+                        }
+                    });
+                });
+            });
+
+            // Lightbox Functionality
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.querySelector('.lightbox-img');
+            const lightboxCaption = document.querySelector('.lightbox-caption');
+            const lightboxClose = document.querySelector('.lightbox-close');
+            const lightboxPrev = document.querySelector('.lightbox-prev');
+            const lightboxNext = document.querySelector('.lightbox-next');
+            let currentIndex = 0;
+            let filteredItems = Array.from(galleryItems);
+
+            const openLightbox = (index) => {
+                currentIndex = index;
+                const item = filteredItems[currentIndex];
+                lightboxImg.src = item.querySelector('img').src;
+                lightboxCaption.textContent = item.querySelector('.gallery-title').textContent;
+                lightbox.classList.add('active');
+                gsap.to(lightbox, { opacity: 1, visibility: 'visible', duration: 0.3, ease: 'power2.out' });
+                gsap.to('.lightbox-content', { scale: 1, duration: 0.5, ease: 'elastic.out(1, 0.5)' });
+                gsap.to('.lightbox-caption', { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out', delay: 0.2 });
+            };
+
+            const closeLightbox = () => {
+                gsap.to('.lightbox-content', { scale: 0.8, duration: 0.3, ease: 'power2.in' });
+                gsap.to('.lightbox-caption', { opacity: 0, y: 10, duration: 0.3, ease: 'power2.in' });
+                gsap.to(lightbox, {
+                    opacity: 0,
+                    visibility: 'hidden',
+                    duration: 0.3,
+                    ease: 'power2.in',
+                    onComplete: () => {
+                        lightbox.classList.remove('active');
+                    }
+                });
+            };
+
+            const updateLightbox = () => {
+                const item = filteredItems[currentIndex];
+                lightboxImg.src = item.querySelector('img').src;
+                lightboxCaption.textContent = item.querySelector('.gallery-title').textContent;
+                gsap.fromTo('.lightbox-content', { scale: 0.9 }, { scale: 1, duration: 0.3, ease: 'power2.out' });
+                gsap.fromTo('.lightbox-caption', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out' });
+            };
+
+            galleryItems.forEach((item, index) => {
+                item.addEventListener('click', () => openLightbox(index));
+                item.addEventListener('keydown', e => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openLightbox(index);
+                    }
+                });
+            });
+
+            lightboxClose.addEventListener('click', closeLightbox);
+            lightbox.addEventListener('click', e => {
+                if (e.target === lightbox) closeLightbox();
+            });
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape' && lightbox.classList.contains('active')) closeLightbox();
+            });
+
+            lightboxPrev.addEventListener('click', () => {
+                currentIndex = (currentIndex - 1 + filteredItems.length) % filteredItems.length;
+                updateLightbox();
+            });
+            lightboxNext.addEventListener('click', () => {
+                currentIndex = (currentIndex + 1) % filteredItems.length;
+                updateLightbox();
+            });
+
+            // Touch swipe for lightbox (mobile)
+            let touchStartX = 0;
+            let touchEndX = 0;
+            lightbox.addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].screenX;
+            });
+            lightbox.addEventListener('touchend', e => {
+                touchEndX = e.changedTouches[0].screenX;
+                if (touchEndX < touchStartX - 50) {
+                    currentIndex = (currentIndex + 1) % filteredItems.length;
+                    updateLightbox();
+                } else if (touchEndX > touchStartX + 50) {
+                    currentIndex = (currentIndex - 1 + filteredItems.length) % filteredItems.length;
+                    updateLightbox();
+                }
+            });
+
+            // Update filtered items when filter changes
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const filter = button.dataset.filter;
+                    filteredItems = filter === 'all' ? Array.from(galleryItems) : Array.from(galleryItems).filter(item => item.dataset.category === filter);
+                    currentIndex = 0;
+                });
+            });
+
+            // Lazy Loading
+            const lazySections = document.querySelectorAll('#hero, #cta');
+            const lazyObserver = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const bg = entry.target.dataset.bg;
+                        entry.target.style.backgroundImage = bg;
+                        gsap.to(entry.target, { opacity: 1, duration: 0.5, ease: 'power2.out' });
+                        lazyObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.2 });
+            lazySections.forEach(section => {
+                section.dataset.bg = section.style.backgroundImage;
+                section.style.backgroundImage = 'none';
+                section.style.opacity = '0';
+                lazyObserver.observe(section);
+            });
+
+            // Lazy load gallery images
+            const lazyImages = document.querySelectorAll('.gallery-item img');
+            const imgObserver = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.dataset.src;
+                        imgObserver.unobserve(img);
+                    }
+                });
+            }, { threshold: 0.1 });
+            lazyImages.forEach(img => {
+                img.dataset.src = img.src;
+                img.src = '';
+                imgObserver.observe(img);
+            });
+
+            // Reduced Motion Check
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                gsap.set('.hero-title, .hero-subtitle, .hero-cta, .filter-btn, .gallery-item, .cta-title, .cta-subtitle, .cta-button, .footer-logo, .footer-link, .social-icon, .footer-copyright, .nav-link, .lightbox, .lightbox-content, .lightbox-caption', {
+                    opacity: 1,
+                    y: 0,
+                    scale: 1
+                });
+                gsap.set('.hamburger span', { opacity: 1, transform: 'none' });
+            }
+        });
+    </script>
+</body>
+</html>
